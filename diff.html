@@ -1,0 +1,334 @@
+ <!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Proclamação da República: Um Novo Capítulo para o Brasil</title>
+  <!-- Fontes -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- Variáveis de cor ---------- */
+    :root{
+      --verde:#0b7a3f;
+      --amarelo:#ffd100;
+      --branco:#ffffff;
+      --vermelho:#c41e3a;
+      --texto:#222;
+      --fonte-titulo: 'Merriweather', serif;
+      --fonte-corpo: 'Open Sans', sans-serif;
+    }
+    /* ---------- Reset simples ---------- */
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:var(--fonte-corpo);color:var(--texto);line-height:1.5}
+    a{color:inherit}
+    img{max-width:100%;height:auto;display:block}
+
+    /* ---------- Layout ---------- */
+    header{background:linear-gradient(90deg,var(--verde),#0ea44b);color:var(--branco);padding:2rem 1rem}
+    .container{max-width:1100px;margin:0 auto;padding:0 1rem}
+    .brand{display:flex;align-items:center;gap:1rem}
+    .brand h1{font-family:var(--fonte-titulo);font-size:1.6rem;margin:0}
+    nav{margin-top:.5rem}
+    nav ul{display:flex;gap:.75rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+    nav a{padding:.5rem .75rem;border-radius:6px;background:rgba(255,255,255,0.08);text-decoration:none;color:var(--branco)}
+
+    /* ---------- Hero ---------- */
+    .hero{display:grid;grid-template-columns:1fr;gap:1rem;align-items:center;padding:2rem 0}
+    .hero .texto h2{font-family:var(--fonte-titulo);font-size:2rem;margin:0 0 .5rem}
+    .hero .texto p{margin:0 0 1rem}
+    .hero .imagem{border-radius:8px;overflow:hidden}
+    .cta{display:inline-block;background:var(--amarelo);color:#000;padding:.6rem 1rem;border-radius:6px;text-decoration:none;font-weight:600}
+
+    /* ---------- Sections ---------- */
+    section{padding:2rem 0;border-bottom:1px solid #eee}
+    h2.section-title{font-family:var(--fonte-titulo);color:var(--verde);margin:0 0 1rem}
+
+    /* Historia: timeline */
+    .timeline{display:flex;flex-direction:column;gap:1rem}
+    .evento{background:#fff;border-radius:8px;padding:1rem;box-shadow:0 2px 6px rgba(0,0,0,0.06);display:flex;gap:1rem;align-items:flex-start}
+    .evento time{font-weight:700;color:var(--vermelho);min-width:110px}
+    .evento .conteudo p{margin:0}
+
+    /* Personagens: cards */
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+    .card{background:#fff;padding:1rem;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,0.06);display:flex;flex-direction:column}
+    .card img{border-radius:6px;height:160px;object-fit:cover}
+    .card h3{margin:.5rem 0 0;font-size:1.05rem}
+    .card p{flex:1;margin:.5rem 0 0}
+    .card a{margin-top:.75rem;text-decoration:none;color:var(--verde);font-weight:600}
+
+    /* Documentos list */
+    .docs{display:grid;gap:.75rem}
+    .doc{display:flex;align-items:center;gap:1rem;padding:.75rem;border-radius:8px;background:#fff}
+    .doc .meta{flex:1}
+    .doc a{padding:.4rem .6rem;border-radius:6px;background:var(--verde);color:var(--branco);text-decoration:none}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.7rem}
+    .thumb{cursor:pointer;border-radius:8px;overflow:hidden}
+
+    /* Modal (zoom) */
+    .modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,0.7);z-index:50}
+    .modal.open{display:grid}
+    .modal img{max-height:90vh;max-width:90vw;border-radius:6px}
+    .modal .legend{color:#fff;margin-top:.5rem;text-align:center}
+
+    /* Contato */
+    form{display:grid;gap:.6rem}
+    label{font-size:.9rem}
+    input,textarea,select{padding:.6rem;border-radius:6px;border:1px solid #ccc;font-family:var(--fonte-corpo)}
+    button[type=submit]{background:var(--vermelho);color:#fff;padding:.6rem;border:none;border-radius:6px;font-weight:700}
+
+    /* Footer */
+    footer{padding:1rem 0;text-align:center;font-size:.9rem}
+
+    /* Acessibilidade: foco visível, contraste */
+    a:focus,button:focus,input:focus,textarea:focus{outline:3px solid rgba(11,122,63,0.25);outline-offset:2px}
+
+    /* Responsivo */
+    @media(min-width:800px){
+      .hero{grid-template-columns:1fr 420px}
+      .brand h1{font-size:1.8rem}
+      .hero .texto h2{font-size:2.4rem}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div aria-hidden="true" style="width:60px;height:60px;background:var(--amarelo);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#000">PR</div>
+        <div>
+          <h1>Proclamação da República: Um Novo Capítulo para o Brasil</h1>
+          <nav aria-label="Menu principal">
+            <ul>
+              <li><a href="#historia">História</a></li>
+              <li><a href="#personagens">Personagens</a></li>
+              <li><a href="#documentos">Documentos</a></li>
+              <li><a href="#galeria">Galeria</a></li>
+              <li><a href="#contato">Contato</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="intro-title">
+      <div class="texto">
+        <h2 id="intro-title">Entenda 15 de novembro de 1889 e seu legado</h2>
+        <p>Um guia interativo para explorar os eventos, as figuras e os documentos que marcaram a Proclamação da República no Brasil. A partir daqui você poderá navegar por uma linha do tempo, biografias, documentos históricos com linguagem contemporânea e uma galeria comentada.</p>
+        <a class="cta" href="#historia">Começar a explorar</a>
+      </div>
+      <figure class="imagem">
+        <!-- substitua por imagem real em assets/ -->
+        <img src="assets/deodoro-proclamacao.jpg" alt="Representação do Marechal Deodoro da Fonseca proclamando a República em 15 de novembro de 1889"/>
+      </figure>
+    </section>
+
+    <!-- Historia -->
+    <section id="historia" aria-labelledby="historia-title">
+      <h2 id="historia-title" class="section-title">História</h2>
+      <p>Uma visão cronológica dos acontecimentos que levaram à Proclamação e das mudanças políticas que se seguiram.</p>
+
+      <div class="timeline" id="timeline" aria-live="polite">
+        <!-- Eventos: exemplares. Substitua/complete conforme pesquisa -->
+        <article class="evento">
+          <time datetime="1870">1870</time>
+          <div class="conteudo">
+            <h3>Manifestos e início do movimento republicano</h3>
+            <p>Publicação de manifestos e organização de clubes republicanos em diversas províncias.</p>
+          </div>
+        </article>
+
+        <article class="evento">
+          <time datetime="1888">1888</time>
+          <div class="conteudo">
+            <h3>Lei Áurea e crise imperial</h3>
+            <p>A abolição da escravidão (13/05/1888) intensificou disputas políticas e fragilizou o império.</p>
+          </div>
+        </article>
+
+        <article class="evento">
+          <time datetime="1889-11-15">15 de novembro de 1889</time>
+          <div class="conteudo">
+            <h3>Proclamação da República</h3>
+            <p>Proclamação liderada por Marechal Deodoro da Fonseca; fim do Império e início do regime republicano no Brasil.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Personagens -->
+    <section id="personagens" aria-labelledby="personagens-title">
+      <h2 id="personagens-title" class="section-title">Personagens</h2>
+      <p>Conheça as figuras-chave desse período.</p>
+      <div class="cards">
+        <!-- Card exemplo: expandir para cada personagem com página própria -->
+        <article class="card" tabindex="0">
+          <img src="assets/deodoro.jpg" alt="Marechal Deodoro da Fonseca"/>
+          <h3>Marechal Deodoro da Fonseca</h3>
+          <p>Primeiro presidente do Brasil (Provisório). Militar que assumiu papel central na Proclamação.</p>
+          <a href="#" aria-label="Mais sobre Marechal Deodoro">Ler mais →</a>
+        </article>
+
+        <article class="card" tabindex="0">
+          <img src="assets/benjamin-constant.jpg" alt="Benjamin Constant"/>
+          <h3>Benjamin Constant</h3>
+          <p>Intelectual e militar, defensor de ideias positivistas e importantes articulador do movimento militar-republicano.</p>
+          <a href="#">Ler mais →</a>
+        </article>
+
+        <article class="card" tabindex="0">
+          <img src="assets/floriano.jpg" alt="Floriano Peixoto"/>
+          <h3>Floriano Peixoto</h3>
+          <p>Segundo presidente do Brasil, conhecido como "Marechal de Ferro", figura-chave na consolidação da República.</p>
+          <a href="#">Ler mais →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Documentos -->
+    <section id="documentos" aria-labelledby="documentos-title">
+      <h2 id="documentos-title" class="section-title">Documentos</h2>
+      <p>Textos históricos com visualização em alta resolução e versão em linguagem contemporânea.</p>
+
+      <div class="docs">
+        <div class="doc">
+          <div class="meta">
+            <strong>Manifesto Republicano (1870)</strong>
+            <div>Resumo: documento que expõe princípios do republicanismo no Brasil.</div>
+          </div>
+          <div>
+            <a href="assets/manifesto-1870.pdf" target="_blank" rel="noopener">Abrir</a>
+          </div>
+        </div>
+
+        <div class="doc">
+          <div class="meta">
+            <strong>Proclamação oficial (15/11/1889)</strong>
+            <div>Texto original e tradução para linguagem contemporânea disponível para leitura.</div>
+          </div>
+          <div>
+            <a href="assets/proclamacao-1889.pdf" target="_blank" rel="noopener">Abrir</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Galeria -->
+    <section id="galeria" aria-labelledby="galeria-title">
+      <h2 id="galeria-title" class="section-title">Galeria</h2>
+      <p>Pinturas, fotografias e gravuras relacionadas ao movimento republicano. Clique para ampliar e ler contexto.</p>
+
+      <div class="gallery" role="list">
+        <figure class="thumb" role="listitem">
+          <img src="assets/pintura1.jpg" alt="Pintura representando a proclamação" data-legend="Pintura: A proclamação, autor desconhecido, c. 1890" tabindex="0"/>
+        </figure>
+        <figure class="thumb">
+          <img src="assets/gravura1.jpg" alt="Gravura antiga mostrando militares" data-legend="Gravura: Cena militar durante 1889" tabindex="0"/>
+        </figure>
+        <figure class="thumb">
+          <img src="assets/foto1.jpg" alt="Fotografia histórica de figuras republicanas" data-legend="Fotografia: Reunião de líderes republicanos, final do século XIX" tabindex="0"/>
+        </figure>
+      </div>
+
+      <!-- Modal de zoom -->
+      <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div>
+          <img id="modal-img" src="" alt=""/>
+          <div class="legend" id="modal-legend"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" aria-labelledby="contato-title">
+      <h2 id="contato-title" class="section-title">Contato</h2>
+      <p>Tem dúvidas ou sugestões? Entre em contato.</p>
+      <form id="contact-form">
+        <label for="nome">Nome</label>
+        <input id="nome" name="nome" type="text" required />
+
+        <label for="email">E‑mail</label>
+        <input id="email" name="email" type="email" required />
+
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+
+        <button type="submit">Enviar</button>
+      </form>
+
+      <p>Redes institucionais: <a href="#">Secretaria de Educação</a> • <a href="#">Acervo Histórico</a></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <small>Projeto escolar — Desenvolvido em dupla. Substitua as imagens e documentos em <code>/assets/</code> antes de publicar.</small>
+    </div>
+  </footer>
+
+  <script>
+    // ------------------ Timeline: animação simples ------------------
+    (function(){
+      const eventos = document.querySelectorAll('.evento');
+      eventos.forEach((el,i)=>{
+        el.style.opacity = 0; el.style.transform = 'translateY(8px)';
+        setTimeout(()=>{el.style.transition='all 600ms ease'; el.style.opacity=1; el.style.transform='translateY(0)';}, 220*i);
+      });
+    })();
+
+    // ------------------ Galeria: zoom/modal ------------------
+    (function(){
+      const thumbs = document.querySelectorAll('.gallery img');
+      const modal = document.getElementById('modal');
+      const modalImg = document.getElementById('modal-img');
+      const modalLegend = document.getElementById('modal-legend');
+
+      function openModal(src, alt, legend){
+        modalImg.src = src; modalImg.alt = alt; modalLegend.textContent = legend || '';
+        modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+        // foco para fechar com ESC
+        modal.focus();
+      }
+      function closeModal(){
+        modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); modalImg.src='';
+      }
+
+      thumbs.forEach(img=>{
+        img.addEventListener('click',()=>openModal(img.src,img.alt,img.dataset.legend));
+        img.addEventListener('keypress',e=>{ if(e.key==='Enter' || e.key===' ') openModal(img.src,img.alt,img.dataset.legend); });
+      });
+
+      modal.addEventListener('click', (e)=>{ if(e.target===modal) closeModal(); });
+      document.addEventListener('keydown',(e)=>{ if(e.key==='Escape') closeModal(); });
+    })();
+
+    // ------------------ Formulário: exemplo de envio (simulado) ------------------
+    document.getElementById('contact-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      // Exemplo simples: enviar para endpoint ou usar GitHub Actions / Netlify Forms
+      alert('Obrigado! Sua mensagem foi registrada (envio simulado). Substitua por integração real antes de publicar.');
+      this.reset();
+    });
+  </script>
+
+  <!--
+    INSTRUÇÕES PARA ENTREGA
+    - Arquivos recomendados no repositório GitHub:
+      /index.html  (este arquivo)
+      /assets/     (imagens e PDFs usados)
+      /README.md   (instruções, nomes da dupla, data, link do professor)
+    - Antes de enviar: substituir imagens "assets/*.jpg" e PDFs por arquivos reais.
+    - Se desejarem separar CSS e JS: copie o bloco <style> para styles.css e o <script> para script.js e atualize <link> / <script src=>.
+    - Acessibilidade: todas as imagens contém alt; recomendamos revisar contraste com ferramentas como Lighthouse.
+  -->
+</body>
+</html>
